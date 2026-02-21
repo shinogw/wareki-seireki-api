@@ -1,0 +1,9 @@
+{
+  "name": "wareki-seireki-api",
+  "version": "1.0.0",
+  "description": "Japanese Era (Wareki) to Western Calendar (Seireki) converter API",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "express": "^4.21.0" },
+  "repository": { "type": "git", "url": "git+https://github.com/shinogw/wareki-seireki-api.git" }
+}
