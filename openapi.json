@@ -1,0 +1,61 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Japanese Era Converter API (Wareki-Seireki)",
+    "description": "Convert between Japanese Era dates (Wareki: 令和, 平成, 昭和, 大正, 明治) and Western calendar dates (Seireki). Supports natural language input like '令和3年', 'H30', 'Heisei 30'.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://wareki-seireki-api-production.up.railway.app" }
+  ],
+  "paths": {
+    "/convert": {
+      "post": {
+        "operationId": "convert",
+        "summary": "Convert between Wareki and Seireki",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string", "description": "Natural language input (e.g. '令和3年', 'H30', '2025')", "example": "令和3年" },
+                  "direction": { "type": "string", "enum": ["to_wareki", "to_seireki"], "description": "Conversion direction" },
+                  "year": { "type": "integer", "description": "Western year (for to_wareki)", "example": 2025 },
+                  "month": { "type": "integer", "example": 2 },
+                  "day": { "type": "integer", "example": 22 },
+                  "era": { "type": "string", "description": "Era name (for to_seireki): 令和, Reiwa, R, etc.", "example": "令和" },
+                  "eraYear": { "type": "integer", "description": "Year within era", "example": 7 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful conversion",
+            "content": {
+              "application/json": {
+                "example": {
+                  "year": 2021, "era": "令和", "eraEn": "Reiwa", "abbr": "R",
+                  "eraYear": 3, "displayJa": "西暦2021年", "displayEn": "2021 AD",
+                  "input": "令和3年", "direction": "to_seireki"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eras": {
+      "get": {
+        "operationId": "listEras",
+        "summary": "List all Japanese eras",
+        "responses": {
+          "200": { "description": "List of eras with start/end dates" }
+        }
+      }
+    }
+  }
+}
